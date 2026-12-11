@@ -1,0 +1,15 @@
+# url: http://forum9.practice.test/
+HTTP/1.1 301 Moved Permanently
+Location: https://forum9.practice.test/
+Content-Length: 0
+
+HTTP/2 200 OK
+Content-Type: text/html; charset=utf-8
+Strict-Transport-Security: max-age=31536000
+Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-59b44e92effddeea'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Set-Cookie: theme=light; Path=/; Secure; SameSite=Lax; Max-Age=31536000
+Set-Cookie: old_session=deleted; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT
+

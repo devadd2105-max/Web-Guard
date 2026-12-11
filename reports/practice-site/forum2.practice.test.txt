@@ -1,0 +1,13 @@
+# url: http://forum2.practice.test/
+HTTP/1.1 301 Moved Permanently
+Location: https://forum2.practice.test/
+Content-Length: 0
+
+HTTP/2 200 OK
+Content-Type: text/html; charset=utf-8
+Server: AmazonS3
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Content-Security-Policy: script-src 'nonce-830e07bc1e398f10' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'
+X-Content-Type-Options: nosniff
+Set-Cookie: __Host-session=b34ab1fee08f57124242; Path=/; Secure; HttpOnly; SameSite=Strict
+

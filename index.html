@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web-Guard: Checks a website&#x27;s security headers, cookies, CORS and TLS certificate chain from saved files</title>
+<meta name="description" content="A website protects its visitors through the headers it sends and the certificate it shows. Web-Guard reads saved responses (curl dumps or HAR files) and certificate chains, and checks HTTPS redirects, HSTS, Content-Security-Policy, framing, cookies, CORS, and the certificate&#x27;s dates, names, strength and trust, including known bad roots like Superfish. It is the web layer of a defence-in-depth set. Python 3.10+ with no other packages, and it never goes online.">
+<meta name="author" content="Balamurugan Devadarshan">
+<meta name="theme-color" content="#060b1f">
+<meta property="og:title" content="Web-Guard: Checks a website&#x27;s security headers, cookies, CORS and TLS certificate chain from saved files">
+<meta property="og:description" content="A website protects its visitors through the headers it sends and the certificate it shows. Web-Guard reads saved responses (curl dumps or HAR files) and certificate chains, and checks HTTPS redirects, HSTS, Content-Security-Policy, framing, cookies, CORS, and the certificate&#x27;s dates, names, strength and trust, including known bad roots like Superfish. It is the web layer of a defence-in-depth set. Python 3.10+ with no other packages, and it never goes online.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/terminal.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <a class="who" href="https://devadd2105-max.github.io/"><span class="logo">BD</span><span><b>devadarshan</b>@sec:~/web-guard</span></a>
+  <nav class="nav" aria-label="On this page"><a href="#finds">what it checks</a><a href="#run">run it</a><a href="#results">results</a><a href="#limits">limits</a></nav>
+</div></header>
+<main id="main" class="wrap">
+  <div class="term">
+    <div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>~/web-guard — bash</span></div>
+    <div class="body">
+      <p class="prompt" aria-hidden="true"><b>$</b> ./web-guard --about<span class="cursor"></span></p>
+      <h1>Web-Guard</h1>
+      <p class="tagline">Checks a website's security headers, cookies, CORS and TLS certificate chain from saved files</p>
+      <p class="summary">A website protects its visitors through the headers it sends and the certificate it shows. Web-Guard reads saved responses (curl dumps or HAR files) and certificate chains, and checks HTTPS redirects, HSTS, Content-Security-Policy, framing, cookies, CORS, and the certificate's dates, names, strength and trust, including known bad roots like Superfish. It is the web layer of a defence-in-depth set. Python 3.10+ with no other packages, and it never goes online.</p>
+      <ul class="chips" aria-label="ATT&amp;CK techniques and tools"><li>Web security</li><li>TLS certificates</li><li>OWASP headers</li><li>Python stdlib only</li></ul>
+      <div class="actions">
+        <a class="btn pri" href="https://github.com/devadd2105-max/Web-Guard">View the code</a>
+        <a class="btn sec" href="#run">Run it</a>
+      </div>
+    </div>
+  </div>
+  <ul class="stats" aria-label="Key results"><li class="stat"><div class="v">388/390</div><div class="l">planted weaknesses found</div><div class="n">held-out practice sites</div></li><li class="stat"><div class="v">0/354</div><div class="l">healthy sites warned</div><div class="n">held-out practice sites</div></li><li class="stat"><div class="v">11/14</div><div class="l">badssl.com bad certificates caught</div><div class="n">19/19 good ones quiet</div></li><li class="stat"><div class="v">3/10</div><div class="l">hard cases right</div><div class="n">the limits, shown</div></li></ul>
+  <section id="finds" aria-labelledby="h-finds"><h2 id="h-finds">what it checks</h2><div class="tbl"><table><thead><tr><th scope="col">Area</th><th scope="col">What it looks for</th></tr></thead><tbody><tr><td>Transport</td><td>Plain HTTP pages, and HTTPS pages that redirect back to HTTP (<strong>high</strong>)</td></tr><tr><td>HSTS</td><td>Missing, switched off, unreadable or shorter than 180 days</td></tr><tr><td>Content-Security-Policy</td><td>Missing, report-only, 'unsafe-inline' without a nonce, scripts from anywhere, 'unsafe-eval'</td></tr><tr><td>Framing</td><td>No X-Frame-Options or frame-ancestors (clickjacking)</td></tr><tr><td>Cookies</td><td>Session cookies without Secure or HttpOnly, cookies over HTTP, SameSite=None, broken __Host- rules</td></tr><tr><td>CORS</td><td>* with credentials, the null origin, another site's origin copied back (<strong>high</strong>)</td></tr><tr><td>Certificate</td><td>Expired, expiring, wrong host, self-signed, untrusted root, missing intermediate, SHA-1, weak key, too long</td></tr><tr><td>Known bad roots</td><td>Superfish, eDellRoot, DSDTestProvider (ATT&amp;CK T1553.004)</td></tr></tbody></table></div></section><section id="run" aria-labelledby="h-run"><h2 id="h-run">run it</h2><pre><code><span class="cm"># save what to check, on your own computer</span>
+<span class="p">$ </span>curl -sSIL http://example.org/ &gt; example.org.txt
+<span class="p">$ </span>openssl s_client -connect example.org:443 -servername example.org -showcerts &lt;/dev/null &gt; example.org.pem
+<span class="p">$ </span>python -m webguard check example.org.txt example.org.pem
+<span class="p">$ </span>python -m webguard check saved/ --format html &gt; report.html
+<span class="p">$ </span>python -m webguard check site.har --format alerts   # defence-alert/1 lines for the hub
+<span class="p">$ </span>python -m webguard evaluate heldout
+<span class="p">$ </span>python -m webguard hard</code></pre></section><section id="results" aria-labelledby="h-results"><h2 id="h-results">results</h2><div class="tbl"><table><thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Practice sites, dev (seeds 1-10)</td><td class="num">63/63 found, 0/63 healthy sites warned</td></tr><tr><td>Practice sites, held out (seeds 101-160, run once)</td><td class="num">388/390 found, 0/354 healthy sites warned</td></tr><tr><td>badssl.com chains, 2020 roots</td><td class="num">11/14 bad caught, 19/19 good quiet</td></tr><tr><td>Certificate reader vs openssl</td><td class="num">180/180 certificates agree</td></tr><tr><td>Damaged files</td><td class="num">1,700 files, 0 crashes</td></tr><tr><td>Hard cases</td><td class="num">3/10 right</td></tr></tbody></table></div><p>The two held-out misses were mistakes in the practice builder: on plain-HTTP-only sites, the step that removes HTTPS also removed the planted weakness. Web-Guard reported the plain HTTP on both, and the score is kept as it was run.</p></section><section id="limits" aria-labelledby="h-limits"><h2 id="h-limits">limits</h2><ul class="log"><li><span class="tag warn">saved files only</span><span>Other pages, and what JavaScript does in the browser, are not seen</span></li><li><span class="tag warn">no revocation or CT</span><span>Revoked certificates and missing Certificate Transparency proofs need live lookups</span></li><li><span class="tag warn">no signature check</span><span>The chain is followed by names; use openssl verify for the cryptography</span></li><li><span class="tag warn">no TLS handshake test</span><span>Old protocols and weak ciphers need testssl.sh or sslyze</span></li><li><span class="tag warn">CSP by source</span><span>Allowing a public CDN with script gadgets looks fine to it</span></li></ul><div class="callout">Web-Guard reads files only. It never connects to a website, sends requests or tests logins. Use it on sites you own or are allowed to review.</div></section>
+</main>
+<footer><div class="wrap">
+  <span>Built by Balamurugan <b>Devadarshan</b></span>
+  <span><a href="https://devadd2105-max.github.io/">Portfolio</a> · <a href="https://github.com/devadd2105-max/Web-Guard">Source on GitHub</a></span>
+</div></footer>
+</body>
+</html>

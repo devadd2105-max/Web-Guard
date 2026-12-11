@@ -1,0 +1,15 @@
+# url: http://clinic1.practice.test/
+HTTP/1.1 301 Moved Permanently
+Location: https://clinic1.practice.test/
+Content-Length: 0
+
+HTTP/2 200 OK
+Content-Type: text/html; charset=utf-8
+Server: nginx
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval'; object-src 'none'; frame-ancestors 'self'
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+Set-Cookie: connect.sid=7f314cbd87ad5c90a958; Path=/; Secure; HttpOnly; SameSite=Lax
+Set-Cookie: old_session=deleted; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT
+

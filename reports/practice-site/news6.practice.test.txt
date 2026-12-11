@@ -1,0 +1,18 @@
+# url: http://news6.practice.test/
+HTTP/1.1 301 Moved Permanently
+Location: https://news6.practice.test/
+Content-Length: 0
+
+HTTP/2 200 OK
+Content-Type: text/html; charset=utf-8
+Server: Apache
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+Content-Security-Policy: script-src 'nonce-7961fd925d39d0a8' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'none'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Set-Cookie: __Host-session=bd3842e7fc229540a6e; Path=/; Secure; HttpOnly; SameSite=Lax
+Access-Control-Allow-Origin: https://app.news6.practice.test
+Access-Control-Allow-Credentials: true
+Vary: Origin
+

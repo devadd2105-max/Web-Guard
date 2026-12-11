@@ -1,0 +1,267 @@
+{
+ "trust_store": "/etc/ssl/certs/ca-certificates.crt",
+ "bad_caught": "11/14",
+ "good_left_quiet": "4/19",
+ "rows": [
+  {
+   "sample": "fallback",
+   "should_warn": "cert-wrong-host",
+   "said": [
+    "cert-incomplete-chain",
+    "cert-wrong-host"
+   ],
+   "right": true
+  },
+  {
+   "sample": "old_subdomain-sha384",
+   "should_warn": "",
+   "said": [
+    "cert-unknown-root"
+   ],
+   "right": false
+  },
+  {
+   "sample": "old_subdomain-sha512",
+   "should_warn": "",
+   "said": [
+    "cert-unknown-root"
+   ],
+   "right": false
+  },
+  {
+   "sample": "old_wildcard-incomplete-chain",
+   "should_warn": "cert-incomplete-chain",
+   "said": [
+    "cert-incomplete-chain"
+   ],
+   "right": true
+  },
+  {
+   "sample": "old_wildcard-main-old",
+   "should_warn": "",
+   "said": [],
+   "right": true
+  },
+  {
+   "sample": "subdomain-1000-sans",
+   "should_warn": "",
+   "said": [
+    "cert-unknown-root"
+   ],
+   "right": false
+  },
+  {
+   "sample": "subdomain-10000-sans",
+   "should_warn": "",
+   "said": [
+    "cert-unknown-root"
+   ],
+   "right": false
+  },
+  {
+   "sample": "subdomain-captive-portal",
+   "should_warn": "",
+   "said": [
+    "cert-unknown-root"
+   ],
+   "right": false
+  },
+  {
+   "sample": "subdomain-dsdtestprovider",
+   "should_warn": "cert-compromised-root",
+   "said": [
+    "cert-compromised-root"
+   ],
+   "right": true
+  },
+  {
+   "sample": "subdomain-edellroot",
+   "should_warn": "cert-compromised-root",
+   "said": [
+    "cert-compromised-root"
+   ],
+   "right": true
+  },
+  {
+   "sample": "subdomain-extended-validation",
+   "should_warn": "",
+   "said": [
+    "cert-unknown-root"
+   ],
+   "right": false
+  },
+  {
+   "sample": "subdomain-invalid-expected-sct",
+   "should_warn": "no valid Certificate Transparency proof",
+   "said": [
+    "cert-unknown-root"
+   ],
+   "right": false
+  },
+  {
+   "sample": "subdomain-no-common-name",
+   "should_warn": "",
+   "said": [],
+   "right": true
+  },
+  {
+   "sample": "subdomain-no-sct",
+   "should_warn": "no Certificate Transparency proof",
+   "said": [
+    "cert-unknown-root"
+   ],
+   "right": false
+  },
+  {
+   "sample": "subdomain-no-subject",
+   "should_warn": "",
+   "said": [],
+   "right": true
+  },
+  {
+   "sample": "subdomain-preloaded-expect-ct",
+   "should_warn": "",
+   "said": [
+    "cert-unknown-root"
+   ],
+   "right": false
+  },
+  {
+   "sample": "subdomain-revoked",
+   "should_warn": "revoked (needs a live CRL or OCSP check)",
+   "said": [
+    "cert-unknown-root"
+   ],
+   "right": false
+  },
+  {
+   "sample": "subdomain-superfish",
+   "should_warn": "cert-compromised-root",
+   "said": [
+    "cert-compromised-root"
+   ],
+   "right": true
+  },
+  {
+   "sample": "subdomain-xn--n1aae7f7o",
+   "should_warn": "",
+   "said": [],
+   "right": true
+  },
+  {
+   "sample": "wildcard-ecc256",
+   "should_warn": "",
+   "said": [
+    "cert-unknown-root"
+   ],
+   "right": false
+  },
+  {
+   "sample": "wildcard-ecc384",
+   "should_warn": "",
+   "said": [
+    "cert-unknown-root"
+   ],
+   "right": false
+  },
+  {
+   "sample": "wildcard-expired",
+   "should_warn": "cert-expired",
+   "said": [
+    "cert-expired"
+   ],
+   "right": true
+  },
+  {
+   "sample": "wildcard-incomplete-chain",
+   "should_warn": "cert-incomplete-chain",
+   "said": [
+    "cert-incomplete-chain"
+   ],
+   "right": true
+  },
+  {
+   "sample": "wildcard-preloaded-expect-ct",
+   "should_warn": "",
+   "said": [
+    "cert-unknown-root"
+   ],
+   "right": false
+  },
+  {
+   "sample": "wildcard-rsa2048",
+   "should_warn": "",
+   "said": [
+    "cert-unknown-root"
+   ],
+   "right": false
+  },
+  {
+   "sample": "wildcard-rsa4096",
+   "should_warn": "",
+   "said": [
+    "cert-unknown-root"
+   ],
+   "right": false
+  },
+  {
+   "sample": "wildcard-rsa8192",
+   "should_warn": "",
+   "said": [
+    "cert-unknown-root"
+   ],
+   "right": false
+  },
+  {
+   "sample": "wildcard-self-signed",
+   "should_warn": "cert-self-signed",
+   "said": [
+    "cert-self-signed"
+   ],
+   "right": true
+  },
+  {
+   "sample": "wildcard-sha1-2016",
+   "should_warn": "cert-weak-signature",
+   "said": [
+    "cert-unknown-root",
+    "cert-weak-signature"
+   ],
+   "right": true
+  },
+  {
+   "sample": "wildcard-sha1-2017",
+   "should_warn": "cert-weak-signature",
+   "said": [
+    "cert-unknown-root",
+    "cert-weak-signature"
+   ],
+   "right": true
+  },
+  {
+   "sample": "wildcard-sha1-intermediate",
+   "should_warn": "cert-weak-signature",
+   "said": [
+    "cert-unknown-root",
+    "cert-weak-signature"
+   ],
+   "right": true
+  },
+  {
+   "sample": "wildcard-sha384",
+   "should_warn": "",
+   "said": [
+    "cert-unknown-root"
+   ],
+   "right": false
+  },
+  {
+   "sample": "wildcard-sha512",
+   "should_warn": "",
+   "said": [
+    "cert-unknown-root"
+   ],
+   "right": false
+  }
+ ]
+}

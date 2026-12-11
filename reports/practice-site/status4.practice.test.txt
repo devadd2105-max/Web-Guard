@@ -1,0 +1,17 @@
+# url: http://status4.practice.test/
+HTTP/1.1 301 Moved Permanently
+Location: https://status4.practice.test/
+Content-Length: 0
+
+HTTP/2 200 OK
+Content-Type: text/html; charset=utf-8
+Server: cloudflare
+Strict-Transport-Security: max-age=31536000
+Content-Security-Policy: default-src 'self' https://cdn.status4.practice.test; img-src * data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'self'
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Set-Cookie: __Host-session=d680254b0c4e010c4759; Path=/; Secure; HttpOnly; SameSite=Strict
+Access-Control-Allow-Origin: https://app.status4.practice.test
+Access-Control-Allow-Credentials: true
+Vary: Origin
+

@@ -1,0 +1,13 @@
+# url: http://status7.practice.test/
+HTTP/1.1 301 Moved Permanently
+Location: https://status7.practice.test/
+Content-Length: 0
+
+HTTP/2 200 OK
+Content-Type: text/html; charset=utf-8
+Strict-Transport-Security: max-age=31536000
+Content-Security-Policy: script-src 'nonce-80b0c08bc7702420' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: no-referrer
+

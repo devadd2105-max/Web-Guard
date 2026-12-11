@@ -1,0 +1,32 @@
+{
+ "planted": "63/63",
+ "normal_sites_with_medium_or_high": "0/63",
+ "unexpected_medium_or_high_on_planted_sites": 0,
+ "by_rule": {
+  "cert-expired": "2/2",
+  "cert-expiring": "3/3",
+  "cert-not-yet-valid": "1/1",
+  "cert-self-signed": "2/2",
+  "cert-untrusted-root": "2/2",
+  "cert-weak-key": "2/2",
+  "cert-weak-signature": "2/2",
+  "cert-wrong-host": "5/5",
+  "clickjacking": "3/3",
+  "cookie-not-httponly": "2/2",
+  "cookie-not-secure": "1/1",
+  "cookie-over-http": "2/2",
+  "cookie-prefix": "1/1",
+  "cookie-samesite-none": "2/2",
+  "cors-null": "3/3",
+  "cors-wildcard-credentials": "1/1",
+  "csp-missing": "4/4",
+  "csp-unsafe-eval": "3/3",
+  "csp-unsafe-inline": "3/3",
+  "csp-wide-scripts": "2/2",
+  "hsts-missing": "4/4",
+  "https-to-http": "3/3",
+  "nosniff-missing": "1/1",
+  "plain-http": "7/7",
+  "referrer-leaky": "2/2"
+ }
+}

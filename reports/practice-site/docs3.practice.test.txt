@@ -1,0 +1,17 @@
+# url: http://docs3.practice.test/
+HTTP/1.1 301 Moved Permanently
+Location: https://docs3.practice.test/
+Content-Length: 0
+
+HTTP/2 200 OK
+Content-Type: text/html; charset=utf-8
+Server: Apache
+Strict-Transport-Security: max-age=63072000
+Content-Security-Policy: script-src 'nonce-d269a9a5ae658f33' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'none'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: no-referrer
+Set-Cookie: __Host-session=7ec7bd0561e6211c70cf; Path=/; Secure; HttpOnly; SameSite=Strict
+Set-Cookie: theme=light; Path=/; Secure; SameSite=Lax; Max-Age=31536000
+Set-Cookie: old_session=deleted; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT
+

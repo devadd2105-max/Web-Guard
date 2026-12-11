@@ -1,0 +1,190 @@
+{
+ "name": "Web-Guard",
+ "slug": "web-guard",
+ "repo": "devadd2105-max/Web-Guard",
+ "tagline": "Checks a website's security headers, cookies, CORS and TLS certificate chain from saved files",
+ "banner_tagline": "what the browser is told",
+ "summary": "A website protects its visitors through the headers it sends and the certificate it shows. Web-Guard reads saved responses (curl dumps or HAR files) and certificate chains, and checks HTTPS redirects, HSTS, Content-Security-Policy, framing, cookies, CORS, and the certificate's dates, names, strength and trust, including known bad roots like Superfish. It is the web layer of a defence-in-depth set. Python 3.10+ with no other packages, and it never goes online.",
+ "chips": [
+  "Web security",
+  "TLS certificates",
+  "OWASP headers",
+  "Python stdlib only"
+ ],
+ "stats": [
+  {
+   "value": "388/390",
+   "label": "planted weaknesses found",
+   "note": "held-out practice sites"
+  },
+  {
+   "value": "0/354",
+   "label": "healthy sites warned",
+   "note": "held-out practice sites"
+  },
+  {
+   "value": "11/14",
+   "label": "badssl.com bad certificates caught",
+   "note": "19/19 good ones quiet"
+  },
+  {
+   "value": "3/10",
+   "label": "hard cases right",
+   "note": "the limits, shown"
+  }
+ ],
+ "sections": [
+  {
+   "id": "finds",
+   "title": "what it checks",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Area",
+      "What it looks for"
+     ],
+     "rows": [
+      [
+       "Transport",
+       "Plain HTTP pages, and HTTPS pages that redirect back to HTTP (**high**)"
+      ],
+      [
+       "HSTS",
+       "Missing, switched off, unreadable or shorter than 180 days"
+      ],
+      [
+       "Content-Security-Policy",
+       "Missing, report-only, 'unsafe-inline' without a nonce, scripts from anywhere, 'unsafe-eval'"
+      ],
+      [
+       "Framing",
+       "No X-Frame-Options or frame-ancestors (clickjacking)"
+      ],
+      [
+       "Cookies",
+       "Session cookies without Secure or HttpOnly, cookies over HTTP, SameSite=None, broken __Host- rules"
+      ],
+      [
+       "CORS",
+       "* with credentials, the null origin, another site's origin copied back (**high**)"
+      ],
+      [
+       "Certificate",
+       "Expired, expiring, wrong host, self-signed, untrusted root, missing intermediate, SHA-1, weak key, too long"
+      ],
+      [
+       "Known bad roots",
+       "Superfish, eDellRoot, DSDTestProvider (ATT&CK T1553.004)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "run",
+   "title": "run it",
+   "blocks": [
+    {
+     "type": "code",
+     "lines": [
+      "# save what to check, on your own computer",
+      "$ curl -sSIL http://example.org/ > example.org.txt",
+      "$ openssl s_client -connect example.org:443 -servername example.org -showcerts </dev/null > example.org.pem",
+      "$ python -m webguard check example.org.txt example.org.pem",
+      "$ python -m webguard check saved/ --format html > report.html",
+      "$ python -m webguard check site.har --format alerts   # defence-alert/1 lines for the hub",
+      "$ python -m webguard evaluate heldout",
+      "$ python -m webguard hard"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "results",
+   "title": "results",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Test",
+      "Result"
+     ],
+     "num": [
+      1
+     ],
+     "rows": [
+      [
+       "Practice sites, dev (seeds 1-10)",
+       "63/63 found, 0/63 healthy sites warned"
+      ],
+      [
+       "Practice sites, held out (seeds 101-160, run once)",
+       "388/390 found, 0/354 healthy sites warned"
+      ],
+      [
+       "badssl.com chains, 2020 roots",
+       "11/14 bad caught, 19/19 good quiet"
+      ],
+      [
+       "Certificate reader vs openssl",
+       "180/180 certificates agree"
+      ],
+      [
+       "Damaged files",
+       "1,700 files, 0 crashes"
+      ],
+      [
+       "Hard cases",
+       "3/10 right"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The two held-out misses were mistakes in the practice builder: on plain-HTTP-only sites, the step that removes HTTPS also removed the planted weakness. Web-Guard reported the plain HTTP on both, and the score is kept as it was run."
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "title": "limits",
+   "blocks": [
+    {
+     "type": "log",
+     "items": [
+      {
+       "tag": "warn",
+       "label": "saved files only",
+       "text": "Other pages, and what JavaScript does in the browser, are not seen"
+      },
+      {
+       "tag": "warn",
+       "label": "no revocation or CT",
+       "text": "Revoked certificates and missing Certificate Transparency proofs need live lookups"
+      },
+      {
+       "tag": "warn",
+       "label": "no signature check",
+       "text": "The chain is followed by names; use openssl verify for the cryptography"
+      },
+      {
+       "tag": "warn",
+       "label": "no TLS handshake test",
+       "text": "Old protocols and weak ciphers need testssl.sh or sslyze"
+      },
+      {
+       "tag": "warn",
+       "label": "CSP by source",
+       "text": "Allowing a public CDN with script gadgets looks fine to it"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Web-Guard reads files only. It never connects to a website, sends requests or tests logins. Use it on sites you own or are allowed to review."
+    }
+   ]
+  }
+ ]
+}

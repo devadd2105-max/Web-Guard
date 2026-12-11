@@ -1,0 +1,73 @@
+{
+ "seed": 7,
+ "sites": [
+  {
+   "host": "news0.practice.test",
+   "planted": [
+    "csp-missing"
+   ],
+   "expect": [
+    "csp-missing"
+   ]
+  },
+  {
+   "host": "clinic1.practice.test",
+   "planted": [
+    "csp-unsafe-eval"
+   ],
+   "expect": [
+    "csp-unsafe-eval"
+   ]
+  },
+  {
+   "host": "forum2.practice.test",
+   "planted": [],
+   "expect": []
+  },
+  {
+   "host": "docs3.practice.test",
+   "planted": [],
+   "expect": []
+  },
+  {
+   "host": "status4.practice.test",
+   "planted": [
+    "cert-expiring"
+   ],
+   "expect": [
+    "cert-expiring"
+   ]
+  },
+  {
+   "host": "cloud5.practice.test",
+   "planted": [],
+   "expect": []
+  },
+  {
+   "host": "news6.practice.test",
+   "planted": [],
+   "expect": []
+  },
+  {
+   "host": "status7.practice.test",
+   "planted": [],
+   "expect": []
+  },
+  {
+   "host": "bank8.practice.test",
+   "planted": [
+    "csp-wide-scripts",
+    "plain-http"
+   ],
+   "expect": [
+    "csp-wide-scripts",
+    "plain-http"
+   ]
+  },
+  {
+   "host": "forum9.practice.test",
+   "planted": [],
+   "expect": []
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+# url: http://news0.practice.test/
+HTTP/1.1 301 Moved Permanently
+Location: https://news0.practice.test/
+Content-Length: 0
+
+HTTP/2 200 OK
+Content-Type: text/html; charset=utf-8
+Strict-Transport-Security: max-age=31536000
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Set-Cookie: session=3f6290c192cfd3ac94af; Path=/; Secure; HttpOnly; SameSite=Lax
+Access-Control-Allow-Origin: https://app.news0.practice.test
+Access-Control-Allow-Credentials: true
+Vary: Origin
+

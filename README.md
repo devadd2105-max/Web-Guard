@@ -1,7 +1,7 @@
 <!-- terminal-header:start -->
 <p align="center"><img src="assets/banner.svg" alt="Web-Guard: what the browser is told" width="100%"></p>
 
-<p align="center"><a href="https://devadd2105-max.github.io/">Portfolio</a> · Built by Balamurugan <b>Devadarshan</b></p>
+<p align="center"><a href="https://devadd2105-max.github.io/Web-Guard/"><b>Project page</b></a> · <a href="https://devadd2105-max.github.io/Web-Guard/#run">Run it</a> · <a href="https://devadd2105-max.github.io/">Portfolio</a> · Built by Balamurugan <b>Devadarshan</b></p>
 <!-- terminal-header:end -->
 
 # Web-Guard
